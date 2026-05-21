@@ -1,0 +1,538 @@
+.page {
+  min-height: 100vh;
+  background: #f9fafb;
+  padding-top: 80px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #888;
+  margin: 0;
+}
+
+/* 레이아웃 */
+.layout {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* 사이드바 */
+.sidebar {
+  width: 160px;
+  flex-shrink: 0;
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sideItem {
+  width: 100%;
+  padding: 11px 14px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sideItem:hover {
+  background: #f3f4f6;
+  color: #111;
+}
+
+.sideItemActive {
+  background: #ede9fe;
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* 콘텐츠 */
+.content {
+  flex: 1;
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  min-height: 400px;
+}
+
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 16px;
+}
+
+.sectionTitle + .sectionTitle,
+.form + .sectionTitle,
+.infoCard + .sectionTitle,
+.deleteLink + .sectionTitle {
+  margin-top: 32px;
+}
+
+/* 기본 정보 카드 */
+.infoCard {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.infoLabel {
+  font-size: 13px;
+  color: #888;
+  width: 72px;
+  flex-shrink: 0;
+}
+
+.infoValue {
+  font-size: 14px;
+  color: #111;
+  font-weight: 500;
+}
+
+.planBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4f46e5;
+  background: #ede9fe;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* 폼 */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: #4f46e5;
+}
+
+.btn {
+  padding: 12px 20px;
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%;
+}
+
+.btn:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.success {
+  font-size: 13px;
+  color: #10b981;
+}
+
+.error {
+  font-size: 13px;
+  color: #ef4444;
+}
+
+/* 탈퇴 */
+.deleteLink {
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #bbb;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.deleteLink:hover { color: #ef4444; }
+
+.deleteConfirm p {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 12px;
+}
+
+.deleteActions {
+  display: flex;
+  gap: 8px;
+}
+
+.cancelBtn {
+  flex: 1;
+  padding: 10px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.deleteBtn {
+  flex: 1;
+  padding: 10px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deleteBtn:hover { background: #dc2626; }
+
+/* 플랜 */
+.plans {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.plan:hover { border-color: #a5b4fc; }
+
+.planActive { border-color: #4f46e5; background: #f5f3ff; }
+
+.planCurrent { background: #fafafa; }
+
+.planName {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.currentTag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #10b981;
+  background: #d1fae5;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.planSpec {
+  font-size: 12px;
+  color: #888;
+  margin-top: 3px;
+}
+
+.planPrice {
+  font-size: 17px;
+  font-weight: 700;
+  color: #4f46e5;
+  white-space: nowrap;
+}
+
+.planPrice span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #888;
+}
+
+/* 결제 카드 */
+.card {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border-radius: 16px;
+  padding: 24px 28px;
+  color: #fff;
+  margin-bottom: 16px;
+  max-width: 360px;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cardCompany { font-size: 18px; font-weight: 700; }
+
+.cardNum { font-size: 14px; opacity: 0.75; letter-spacing: 2px; }
+
+.cardBadge {
+  font-size: 11px;
+  background: rgba(255,255,255,0.2);
+  padding: 3px 12px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.emptyCard {
+  text-align: center;
+  padding: 48px 0;
+  color: #aaa;
+}
+
+.emptyCard p { margin-bottom: 20px; font-size: 14px; }
+
+/* 결제 내역 */
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.historyItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+}
+
+.historyPlan { font-size: 14px; font-weight: 600; color: #111; }
+
+.historyDate { font-size: 12px; color: #aaa; margin-top: 3px; }
+
+.historyRight { text-align: right; }
+
+.historyAmount { font-size: 15px; font-weight: 700; color: #111; }
+
+.historyStatus { font-size: 12px; margin-top: 3px; }
+
+.paid     { color: #10b981; }
+.failed   { color: #ef4444; }
+.refunded { color: #f59e0b; }
+
+.empty {
+  text-align: center;
+  padding: 60px 0;
+  color: #bbb;
+  font-size: 14px;
+}
+
+/* 결제 결과 배너 */
+.banner {
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.bannerSuccess {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.bannerFail {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.bannerCancel {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+/* 엔터프라이즈 커스텀 카드 */
+.planCustom {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border-style: dashed;
+}
+
+.planCustom:hover {
+  border-color: #4f46e5;
+}
+
+/* 플랜 wrap + 세부 옵션 링크 */
+.planWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.customizeLink {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: #4f46e5;
+  cursor: pointer;
+  text-align: right;
+  padding: 0 4px 4px;
+  text-decoration: underline;
+  align-self: flex-end;
+}
+
+.customizeLink:hover {
+  color: #4338ca;
+}
+
+/* 이메일 인증 */
+.verifyBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.verifyBanner strong {
+  display: block;
+  font-size: 14px;
+  color: #92400e;
+  margin-bottom: 4px;
+}
+
+.verifyBanner p {
+  font-size: 13px;
+  color: #78350f;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.resendBtn {
+  padding: 10px 16px;
+  background: #f59e0b;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.resendBtn:hover:not(:disabled) { background: #d97706; }
+.resendBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.verifiedTag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #065f46;
+  background: #d1fae5;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 8px;
+}
+
+.unverifiedTag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #92400e;
+  background: #fef3c7;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-left: 8px;
+}
+
+.cancelHistoryBtn {
+  font-size: 12px;
+  font-weight: 700;
+  color: #991b1b;
+  background: #fee2e2;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s;
+}
+
+.cancelHistoryBtn:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.cancelHistoryBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancel_requested { color: #f59e0b; }
+
+.pendingTag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #92400e;
+  background: #fef3c7;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}

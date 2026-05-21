@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:developers.hectofinancial.co.kr)",
+      "Bash(curl -s -L \"https://developers.hectofinancial.co.kr/docs/api/pg/credit-card/01-card-payment\" -o /tmp/hecto.html)",
+      "Read(//tmp/**)",
+      "Bash(PGPASSWORD=1235gg psql -U postgres -d illidab -c \"SELECT id, email, is_admin, email_verified FROM users WHERE email = 'developer@illi.kr';\")",
+      "Bash(PGPASSWORD=1235gg psql -U postgres -d illidab -c \"SELECT id, email, is_admin FROM users;\")",
+      "Bash(PGPASSWORD=1235gg psql -U postgres -d illidab -c ' *)",
+      "Bash(curl -i -X POST http://localhost:4000/api/payment/admin/cancel/1 -H \"Content-Type: application/json\")",
+      "Bash(curl -s http://localhost:4000/health)",
+      "Bash(echo \" | exit=$?\")",
+      "Bash(curl -s \"https://developers.hectofinancial.co.kr/docs/api/pg/credit-card/09-card-cancel\")",
+      "Bash(curl -s \"https://developers.hectofinancial.co.kr/_next/data/latest/docs/api/pg/credit-card/09-card-cancel.json\" -o /tmp/hecto.json)",
+      "Bash(curl -s \"https://developers.hectofinancial.co.kr/sitemap.xml\")",
+      "Bash(node -c src/App.jsx)",
+      "Bash(node -e ' *)",
+      "Bash(git config *)",
+      "Bash(git branch *)",
+      "Bash(git check-ignore *)"
+    ]
+  }
+}

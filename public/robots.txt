@@ -1,0 +1,33 @@
+# 일리답 robots.txt
+# https://illidab.kr
+
+User-agent: *
+Allow: /
+Allow: /faq
+
+# 비공개·인증 영역은 색인 제외
+Disallow: /admin
+Disallow: /mypage
+Disallow: /verify-email
+Disallow: /reset-password
+Disallow: /api/
+
+# 네이버 크롤러 명시 (선택)
+User-agent: Yeti
+Allow: /
+Disallow: /admin
+Disallow: /mypage
+Disallow: /verify-email
+Disallow: /reset-password
+Disallow: /api/
+
+# 구글 크롤러 명시 (선택)
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /mypage
+Disallow: /verify-email
+Disallow: /reset-password
+Disallow: /api/
+
+Sitemap: https://illidab.kr/sitemap.xml
