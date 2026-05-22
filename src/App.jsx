@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_BASE } from './lib/api'
 import { Routes, Route, useNavigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -69,7 +70,7 @@ function App() {
         : { method, plan: ctx.plan }
 
     try {
-      const res = await fetch('http://localhost:4000/api/payment/prepare', {
+      const res = await fetch(`${API_BASE}/api/payment/prepare`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

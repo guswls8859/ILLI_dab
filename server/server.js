@@ -7,9 +7,23 @@ const authRouter = require('./auth')
 const paymentRouter = require('./payment')
 
 const app = express()
-const PORT = 4000
+const PORT = parseInt(process.env.PORT || '4000', 10)
 
-app.use(cors({ origin: 'http://localhost:5173' }))
+// CORS — 쉼표로 구분된 ALLOWED_ORIGINS 환경변수로 운영 도메인 허용
+// 미설정 시 로컬 개발 기본값(5173)만 허용
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
+
+app.use(cors({
+  origin(origin, cb) {
+    // 같은 출처 요청(예: SSR, curl) 또는 화이트리스트에 포함되면 허용
+    if (!origin || allowedOrigins.includes(origin)) return cb(null, true)
+    return cb(new Error(`CORS: ${origin} 차단됨`))
+  },
+  credentials: true,
+}))
 app.use(express.json())
 app.use('/api/auth', authRouter)
 app.use('/api/payment', paymentRouter)
@@ -115,8 +129,10 @@ app.post('/api/analyze', async (req, res) => {
 app.get('/health', (_, res) => res.json({ ok: true }))
 
 initDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`일리답 API 서버 실행 중: http://localhost:${PORT}`)
+  // CloudType 등 PaaS는 0.0.0.0 바인딩 필요
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`일리답 API 서버 실행 중 (PORT=${PORT}, env=${process.env.NODE_ENV || 'development'})`)
+    console.log(`허용된 CORS Origin: ${allowedOrigins.join(', ')}`)
   })
 }).catch(err => {
   console.error('DB 연결 실패:', err.message)

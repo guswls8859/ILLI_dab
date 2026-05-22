@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { API_BASE } from '../lib/api'
 import styles from '../styles/components/AuthModal.module.css'
 import PrivacyModal from './PrivacyModal'
 import FindAccountModal from './FindAccountModal'
 
 async function apiSignup(name, email, password, marketingAgreed) {
-  const res = await fetch('http://localhost:4000/api/auth/signup', {
+  const res = await fetch(`${API_BASE}/api/auth/signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, password, marketingAgreed }),
@@ -15,7 +16,7 @@ async function apiSignup(name, email, password, marketingAgreed) {
 }
 
 async function apiLogin(email, password) {
-  const res = await fetch('http://localhost:4000/api/auth/login', {
+  const res = await fetch(`${API_BASE}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),

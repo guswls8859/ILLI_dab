@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { API_BASE } from '../lib/api'
 import styles from '../styles/components/FaqPage.module.css'
 
 export default function FaqPage() {
@@ -6,7 +7,7 @@ export default function FaqPage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    fetch('http://localhost:4000/api/faqs')
+    fetch(`${API_BASE}/api/faqs`)
       .then((r) => r.json())
       .then((d) => {
         if (d.error) throw new Error(d.error)

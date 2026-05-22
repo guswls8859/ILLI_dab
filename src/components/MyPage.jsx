@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { API_BASE } from '../lib/api'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import styles from '../styles/components/MyPage.module.css'
 import EnterpriseModal from './EnterpriseModal'
@@ -18,7 +19,7 @@ function authHeaders() {
 }
 
 async function apiPatch(path, body) {
-  const res = await fetch(`http://localhost:4000/api/auth${path}`, {
+  const res = await fetch(`${API_BASE}/api/auth${path}`, {
     method: 'PATCH',
     headers: authHeaders(),
     body: JSON.stringify(body),
@@ -29,14 +30,14 @@ async function apiPatch(path, body) {
 }
 
 async function apiGet(path) {
-  const res = await fetch(`http://localhost:4000/api/auth${path}`, { headers: authHeaders() })
+  const res = await fetch(`${API_BASE}/api/auth${path}`, { headers: authHeaders() })
   const data = await res.json()
   if (!res.ok) throw new Error(data.error)
   return data
 }
 
 async function apiDelete(path) {
-  const res = await fetch(`http://localhost:4000/api/auth${path}`, {
+  const res = await fetch(`${API_BASE}/api/auth${path}`, {
     method: 'DELETE',
     headers: authHeaders(),
   })
@@ -170,7 +171,7 @@ function ProfileTab({ user, onUserUpdate, onLogout }) {
   async function handleResendVerification() {
     setResendState('sending')
     try {
-      const res = await fetch('http://localhost:4000/api/auth/resend-verification', {
+      const res = await fetch(`${API_BASE}/api/auth/resend-verification`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       })
@@ -389,7 +390,7 @@ function PaymentTab({ user, requestedPlan, autoStart }) {
     setLoading(true)
     setMsg('')
     try {
-      const res = await fetch('http://localhost:4000/api/payment/prepare-card', {
+      const res = await fetch(`${API_BASE}/api/payment/prepare-card`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -443,7 +444,7 @@ function PaymentTab({ user, requestedPlan, autoStart }) {
   async function handleRemoveCard() {
     if (!confirm('등록된 카드를 삭제할까요?')) return
     try {
-      const res = await fetch('http://localhost:4000/api/payment/method', {
+      const res = await fetch(`${API_BASE}/api/payment/method`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       })
@@ -542,7 +543,7 @@ function HistoryTab() {
     if (reason == null) return
     setCanceling(h.id)
     try {
-      const res = await fetch('http://localhost:4000/api/payment/cancel', {
+      const res = await fetch(`${API_BASE}/api/payment/cancel`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

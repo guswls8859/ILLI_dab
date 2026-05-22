@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_BASE } from '../lib/api'
 import styles from '../styles/components/EstimateModal.module.css'
 
 const CLOUD_PROVIDERS = {
@@ -72,7 +73,7 @@ const TRAFFIC_OPTIONS = [
 ]
 
 async function fetchAnalysis(url, monthlyPageViews) {
-  const res = await fetch('http://localhost:4000/api/analyze', {
+  const res = await fetch(`${API_BASE}/api/analyze`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ url, monthlyPageViews }),
@@ -234,7 +235,7 @@ function LoadingStep({ url }) {
 }
 
 async function sendReportEmail(payload) {
-  const res = await fetch('http://localhost:4000/api/report', {
+  const res = await fetch(`${API_BASE}/api/report`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),

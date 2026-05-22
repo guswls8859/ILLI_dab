@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_BASE } from '../lib/api'
 import styles from '../styles/components/FindAccountModal.module.css'
 
 export default function FindAccountModal({ onClose }) {
@@ -42,7 +43,7 @@ function FindIdForm() {
     setError('')
     setLoading(true)
     try {
-      const res = await fetch('http://localhost:4000/api/auth/find-id', {
+      const res = await fetch(`${API_BASE}/api/auth/find-id`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim() }),
@@ -112,7 +113,7 @@ function ResetPasswordRequest() {
     setError('')
     setLoading(true)
     try {
-      const res = await fetch('http://localhost:4000/api/auth/request-password-reset', {
+      const res = await fetch(`${API_BASE}/api/auth/request-password-reset`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim() }),

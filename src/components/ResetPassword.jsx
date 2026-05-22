@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_BASE } from '../lib/api'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import styles from '../styles/components/ResetPassword.module.css'
 
@@ -33,7 +34,7 @@ export default function ResetPassword() {
 
     setLoading(true)
     try {
-      const res = await fetch('http://localhost:4000/api/auth/reset-password', {
+      const res = await fetch(`${API_BASE}/api/auth/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, newPassword: password }),

@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
+import { API_BASE } from '../lib/api'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import styles from '../styles/components/Admin.module.css'
 
-const API = 'http://localhost:4000/api/admin'
+const API = `${API_BASE}/api/admin`
 
 function authHeaders() {
   return {
@@ -288,7 +289,7 @@ function Payments() {
   async function postCancel(path, p, body) {
     setCanceling(p.id)
     try {
-      const res = await fetch(`http://localhost:4000/api/payment/${path}`, {
+      const res = await fetch(`${API_BASE}/api/payment/${path}`, {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify(body),
@@ -792,7 +793,7 @@ const SEO_FIELDS = [
   { key: 'site_title',          label: '사이트 제목 (title)',          type: 'text',     hint: '브라우저 탭과 검색결과에 표시되는 제목' },
   { key: 'description',         label: '메타 설명 (description)',       type: 'textarea', hint: '검색결과 본문에 노출. 150자 내외 권장' },
   { key: 'keywords',            label: '키워드 (keywords)',             type: 'text',     hint: '쉼표로 구분. 네이버 일부 활용, 구글은 무시' },
-  { key: 'canonical_url',       label: 'Canonical URL',                 type: 'text',     hint: '대표 URL. 예: https://illidab.kr/' },
+  { key: 'canonical_url',       label: 'Canonical URL',                 type: 'text',     hint: '대표 URL. 예: https://illi-dab.kr/' },
   { key: 'og_title',            label: 'OG 제목',                       type: 'text',     hint: '카톡·페북 공유 시 제목 (미지정 시 site_title 사용)' },
   { key: 'og_description',      label: 'OG 설명',                       type: 'textarea', hint: '공유 시 설명문 (미지정 시 description 사용)' },
   { key: 'og_image_url',        label: 'OG 이미지 URL',                 type: 'text',     hint: '공유 시 미리보기 이미지. 1200×630 권장' },

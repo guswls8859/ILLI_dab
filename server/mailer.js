@@ -38,7 +38,7 @@ async function getTransporter() {
 async function sendMail({ to, subject, html, text }) {
   const transporter = await getTransporter()
   const info = await transporter.sendMail({
-    from: process.env.SMTP_FROM || '"일리답" <noreply@illidab.kr>',
+    from: process.env.SMTP_FROM || '"일리답" <noreply@illi-dab.kr>',
     to, subject, html, text,
   })
   // Ethereal 환경이면 미리보기 URL 출력
@@ -156,7 +156,7 @@ function renderReportHtml({ analysis, recommendedPlan, illidabCost, awsCost, gcp
 
   <div class="footer">
     이 메일은 일리답 무료 분석 요청에 따라 발송됐어요.<br>
-    문의: <a href="mailto:contact@illidab.kr">contact@illidab.kr</a><br>
+    문의: <a href="mailto:contact@illi-dab.kr">contact@illi-dab.kr</a><br>
     © 2026 일리답 (ILLIDAB)
   </div>
 </div>

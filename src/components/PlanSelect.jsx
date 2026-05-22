@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_BASE } from '../lib/api'
 import styles from '../styles/components/PlanSelect.module.css'
 
 const PLANS = [
@@ -9,7 +10,7 @@ const PLANS = [
 
 async function apiSelectPlan(plan) {
   const token = localStorage.getItem('token')
-  const res = await fetch('http://localhost:4000/api/auth/plan', {
+  const res = await fetch(`${API_BASE}/api/auth/plan`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',

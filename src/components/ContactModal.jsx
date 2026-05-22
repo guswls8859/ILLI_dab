@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API_BASE } from '../lib/api'
 import styles from '../styles/components/ContactModal.module.css'
 
 export default function ContactModal({ onClose, user }) {
@@ -25,7 +26,7 @@ export default function ContactModal({ onClose, user }) {
       const token = localStorage.getItem('token')
       if (token) headers.Authorization = `Bearer ${token}`
 
-      const res = await fetch('http://localhost:4000/api/contact', {
+      const res = await fetch(`${API_BASE}/api/contact`, {
         method: 'POST',
         headers,
         body: JSON.stringify({ name: name.trim(), email: email.trim(), message: message.trim() }),

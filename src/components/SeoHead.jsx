@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
+import { API_BASE } from '../lib/api'
 
 // DB의 SEO 설정을 <head>에 동적 반영
 // SPA 한계상 검색엔진의 노출엔 한계가 있지만, 카톡/페북 공유 시 OG, 브라우저 탭 제목 등에 영향.
 export default function SeoHead() {
   useEffect(() => {
     let canceled = false
-    fetch('http://localhost:4000/api/seo')
+    fetch(`${API_BASE}/api/seo`)
       .then((r) => r.json())
       .then((d) => {
         if (canceled || !d.seo) return

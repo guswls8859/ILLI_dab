@@ -1,5 +1,5 @@
 # 일리답 robots.txt
-# https://illidab.kr
+# https://illi-dab.kr
 
 User-agent: *
 Allow: /
@@ -30,4 +30,4 @@ Disallow: /verify-email
 Disallow: /reset-password
 Disallow: /api/
 
-Sitemap: https://illidab.kr/sitemap.xml
+Sitemap: https://illi-dab.kr/sitemap.xml

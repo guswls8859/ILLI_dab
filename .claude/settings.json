@@ -17,7 +17,12 @@
       "Bash(node -e ' *)",
       "Bash(git config *)",
       "Bash(git branch *)",
-      "Bash(git check-ignore *)"
+      "Bash(git check-ignore *)",
+      "Bash(grep -rl '${API_BASE}' src/)",
+      "Bash(ls /usr/bin/awk /usr/bin/gawk /opt/homebrew/bin/awk 2>&1 | head -3 *)",
+      "Read(//usr/bin/**)",
+      "Bash(echo \"PATH=$PATH\" *)",
+      "Read(//bin/**)"
     ]
   }
 }

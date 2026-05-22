@@ -1,12 +1,22 @@
 const { Pool } = require('pg')
 
-const pool = new Pool({
-  database: 'illidab',
-  user: 'postgres',
-  password: '1235gg',
-  host: 'localhost',
-  port: 5432,
-})
+// 운영(클라우드타입 등): DATABASE_URL 환경변수 사용 + SSL 자동 활성화
+// 로컬 개발: 개별 환경변수 또는 기본값
+const pool = process.env.DATABASE_URL
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+      // 일부 PaaS는 자체 서명 인증서를 사용하므로 rejectUnauthorized 비활성화
+      ssl: process.env.DATABASE_SSL === 'false'
+        ? false
+        : { rejectUnauthorized: false },
+    })
+  : new Pool({
+      database: process.env.PGDATABASE || 'illidab',
+      user:     process.env.PGUSER     || 'postgres',
+      password: process.env.PGPASSWORD || '1235gg',
+      host:     process.env.PGHOST     || 'localhost',
+      port:     parseInt(process.env.PGPORT || '5432', 10),
+    })
 
 async function initDB() {
   await pool.query(`
@@ -168,8 +178,8 @@ async function initDB() {
          '일리답, illidab, 서버 관리, 호스팅 대행, 클라우드 비용 최적화, AWS 비용, GCP, Azure, 서버 운영 대행, 사이트 분석',
          '일리답 - 스마트한 서버 운영의 시작',
          '사이트 URL을 입력하면 트래픽·인프라를 분석해서 가장 합리적인 서버 운영 비용을 알려드려요.',
-         'https://illidab.kr/og-image.png',
-         'https://illidab.kr/',
+         'https://illi-dab.kr/og-image.png',
+         'https://illi-dab.kr/',
          'index, follow')
     `)
     console.log('✅ SEO 기본 설정 시드 완료')
